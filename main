@@ -9,13 +9,16 @@
 set -e
 set -x
 
+# Tracing is off while the license is handled, so its text never reaches the job log.
+set +x
 if [ -n "$FREESURFER_LICENSE" ]; then
-    echo $FREESURFER_LICENSE > license.txt
+    printf '%s\n' "$FREESURFER_LICENSE" > license.txt
 elif [ -n "$FS_LICENSE" ] && [ -f "$FS_LICENSE" ]; then
     cp "$FS_LICENSE" license.txt
 else
     echo "Please set FREESURFER_LICENSE or FS_LICENSE in resource environment" && exit 1
 fi
+set -x
 
 singularity --silent exec \
   -B `pwd`/license.txt:/opt/freesurfer/license.txt \
