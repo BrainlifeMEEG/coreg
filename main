@@ -9,18 +9,22 @@
 set -e
 set -x
 
-# Tracing is off while the license is handled, so its text never reaches the job log.
+# The license is staged as freesurfer_license.txt (never the repo's tracked license.txt), kept private and
+# removed when the job ends. Tracing is off while it is handled, so its text never reaches the job log.
+trap 'rm -f freesurfer_license.txt' EXIT
 set +x
+rm -f freesurfer_license.txt
 if [ -n "$FREESURFER_LICENSE" ]; then
-    printf '%s\n' "$FREESURFER_LICENSE" > license.txt
+    printf '%s\n' "$FREESURFER_LICENSE" > freesurfer_license.txt
 elif [ -n "$FS_LICENSE" ] && [ -f "$FS_LICENSE" ]; then
-    cp "$FS_LICENSE" license.txt
+    cp "$FS_LICENSE" freesurfer_license.txt
 else
     echo "Please set FREESURFER_LICENSE or FS_LICENSE in resource environment" && exit 1
 fi
+chmod 600 freesurfer_license.txt 2>/dev/null || true
 set -x
 
 singularity --silent exec \
-  -B `pwd`/license.txt:/opt/freesurfer/license.txt \
+  -B `pwd`/freesurfer_license.txt:/opt/freesurfer/license.txt \
   docker://brainlifemeeg/mne-freesurfer:1.12.1-7.4.1 \
   python3 main.py

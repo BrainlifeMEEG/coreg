@@ -94,7 +94,7 @@ Requires Singularity/Apptainer (the container image named in `main` is pulled on
    ./main
    ```
 
-`main` writes the FreeSurfer license to `license.txt` in the current directory, which overwrites this repository's own `license.txt`. Run it from a throw-away clone and never commit that file.
+`main` stages the FreeSurfer license as `freesurfer_license.txt` in the current directory (private, git-ignored, removed when the job ends); this repository's own `license.txt` is not touched.
 
 ## Configuration Parameters
 
