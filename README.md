@@ -136,7 +136,7 @@ ICP steps are skipped if no head shape points are present (fiducials-only fit, w
 ## Pipeline Position
 
 ```
-app-freesurfer-MEEG
+freesurfer-MEEG
       │
       ├──→ coreg          (trans.fif)    ← this app
       │
